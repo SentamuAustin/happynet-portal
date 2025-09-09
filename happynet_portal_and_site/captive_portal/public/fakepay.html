@@ -1,0 +1,16 @@
+<!doctype html>
+<html><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>FakePay (Dev only)</title>
+<style>body{font-family:system-ui;padding:20px}button{padding:10px 14px}</style></head>
+<body>
+<h2>Dev FakePay</h2>
+<p>This page simulates a successful payment when you don't have Flutterwave keys yet.</p>
+<script>
+const txRef = new URL(location).searchParams.get('tx_ref') || new URL(location).searchParams.get('txRef') || new URL(location).searchParams.get('tx_ref');
+async function fire(){
+  await fetch('/webhook/flutterwave', { method:'POST', headers:{'verif-hash':'use_a_random_string_here'}, body: JSON.stringify({ data: { tx_ref: txRef, status: 'successful' }}) });
+  document.body.insertAdjacentHTML('beforeend','<p>Webhook sent. You can now browse.</p>');
+}
+</script>
+<button onclick="fire()">Simulate Success</button>
+</body></html>

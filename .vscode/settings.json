@@ -1,0 +1,12 @@
+{
+    "dbcode.connections": [
+        {
+            "connectionId": "2WD3dKQPu8WrtBmvt8LN5",
+            "name": "happynet portal",
+            "driver": "access",
+            "socket": "happynet-portal/happynet_portal_and_site/captive_portal/views/index.html",
+            "readOnly": false,
+            "connectionType": "socket"
+        }
+    ]
+}

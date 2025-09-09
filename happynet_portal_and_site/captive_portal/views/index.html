@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Happy Net Portal</title>
+  <link rel="stylesheet" href="/public/styles.css"/>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">😊</div>
+      <div class="brand">Happy Net</div>
+    </header>
+
+    <section class="card">
+      <h2>Choose a Plan</h2>
+      <p class="muted">Fast, secure Wi‑Fi. Pay with Mobile Money or Card.</p>
+      <div id="plans" class="plans"></div>
+      <form id="payForm" class="payform">
+        <input type="hidden" id="planId"/>
+        <label>Mobile number (MTN/Airtel)
+          <input id="phone" type="tel" placeholder="07xxxxxxxx" required/>
+        </label>
+        <label>Name (optional)
+          <input id="name" type="text" placeholder="Your name"/>
+        </label>
+        <button type="submit">Continue to Pay</button>
+      </form>
+      <div id="msg" class="msg"></div>
+    </section>
+
+    <footer>
+      <small>&copy; <span id="y"></span> Happy Net • Secure Omada Captive Portal</small>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    async function loadPlans(){
+      const r = await fetch('/api/plans' + window.location.search);
+      const plans = await r.json();
+      const el = document.getElementById('plans');
+      el.innerHTML = plans.map(p => `
+        <button class="plan" data-id="${p.id}">
+          <strong>${p.name}</strong><br/>
+          <span>UGX ${p.amount.toLocaleString('en-UG')}</span>
+        </button>`
+      ).join('');
+      el.querySelectorAll('.plan').forEach(b => b.addEventListener('click', e=>{
+        document.getElementById('planId').value = b.dataset.id;
+        document.getElementById('msg').textContent = 'Selected: ' + b.textContent.trim();
+      }));
+    }
+    loadPlans();
+
+    document.getElementById('payForm').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const planId = document.getElementById('planId').value || 'p1000';
+      const phone = document.getElementById('phone').value.trim();
+      const customerName = document.getElementById('name').value.trim();
+      const res = await fetch('/api/pay' + window.location.search, {
+        method:'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({planId, phone, customerName})
+      });
+      const data = await res.json();
+      if (!data.ok){
+        document.getElementById('msg').textContent = data.error || 'Payment failed to start';
+        return;
+      }
+      // If a checkout URL exists, go there
+      if (data.checkout_url) {
+        window.location = data.checkout_url;
+      } else {
+        document.getElementById('msg').textContent = 'Payment initiated. Approve on your phone.';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Happy Net Services</title>
+  <style>
+    :root{--bg:#071826;--card:#0e2740;--text:#e8f0f6;--muted:#9bb3c8;--accent:#2dd4bf}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 600px at 70% -10%,#0b2a45 0%,#071826 60%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif}
+    .wrap{max-width:900px;margin:0 auto;padding:24px;display:flex;flex-direction:column;gap:20px;min-height:100vh}
+    header{display:flex;align-items:center;gap:12px}.logo{font-size:28px}.brand{font-weight:800;letter-spacing:.5px;font-size:22px}
+    .hero{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:22px;backdrop-filter:blur(3px)}
+    h1{margin:.2rem 0 0.6rem}p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:16px}
+    a.btn{display:inline-block;margin-top:10px;padding:12px 16px;border-radius:10px;background:linear-gradient(90deg,#31d7c6,#2eb4d4);color:#052432;font-weight:800;text-decoration:none}
+    footer{margin-top:auto;text-align:center;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><div class="logo">😊</div><div class="brand">Happy Net</div></header>
+    <section class="hero">
+      <h1>Digital services that make life easier</h1>
+      <p>Tickets, scholarships, travel docs, permits & more — handled professionally and on time.</p>
+      <a class="btn" href="https://wa.me/256757651851" target="_blank" rel="noopener">WhatsApp: 0757 651 851</a>
+    </section>
+    <section>
+      <h2>Our Services</h2>
+      <div class="grid">
+        <div class="card"><h3>Air Ticket Booking</h3><p>Search, compare and book flights at the best prices.</p></div>
+        <div class="card"><h3>Scholarship Applications</h3><p>Genuine scholarship search and application support.</p></div>
+        <div class="card"><h3>Visa & Passport</h3><p>New passports, renewals and visa application guidance.</p></div>
+        <div class="card"><h3>Driving Permits</h3><p>Support for learner, renewal and new permit applications.</p></div>
+        <div class="card"><h3>Grants & Updates</h3><p>Latest scholarships and grants curated for you.</p></div>
+        <div class="card"><h3>Customer Support</h3><p>We are one message away for any queries.</p></div>
+      </div>
+    </section>
+    <footer><small>&copy; <script>document.write(new Date().getFullYear())</script> Happy Net</small></footer>
+  </div>
+</body>
+</html>
