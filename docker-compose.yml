@@ -1,15 +1,7 @@
-# Dockerfile - HappyNet captive portal
-FROM node:18-alpine AS build
+FROM node:18-alpine AS base
 WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm ci --production
 COPY . .
-# no build step needed; keep files as-is
-
-FROM node:18-alpine AS runtime
-WORKDIR /app
-ENV NODE_ENV=production
-COPY --from=build /app /app
 EXPOSE 443 3000
-# Use the dev branch behavior: if DEV_SSL_KEY/CERT provided it will run HTTPS, otherwise HTTP on 3000
 CMD ["node", "server.js"]
